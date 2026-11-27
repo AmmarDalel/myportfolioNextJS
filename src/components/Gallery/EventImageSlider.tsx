@@ -1,69 +1,78 @@
+"use client"
+
 import { useState } from "react"
-import { ChevronLeft, ChevronRight, Eye } from "lucide-react"
+import { useTranslations } from "next-intl"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 
-export default function EventImageSlider({ images, eventTitle }: { images: string[]; eventTitle: string }) {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0)
+const ARROW_CLASS =
+  "absolute top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-1.5 text-white opacity-0 transition-opacity duration-200 hover:bg-black/70 group-hover/slider:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
 
-  const nextImage = (e: React.MouseEvent) => {
-    e.stopPropagation()
-    setCurrentImageIndex((prev) => (prev + 1) % images.length)
-  }
+type Props = {
+  images: string[]
+  title: string
+}
 
-  const prevImage = (e: React.MouseEvent) => {
-    e.stopPropagation()
-    setCurrentImageIndex((prev) => (prev - 1 + images.length) % images.length)
-  }
+export default function EventImageSlider({ images, title }: Props) {
+  const t = useTranslations("Events.controls")
+  const [current, setCurrent] = useState(0)
 
-  const goToImage = (index: number, e: React.MouseEvent) => {
-    e.stopPropagation()
-    setCurrentImageIndex(index)
-  }
+  const total = images.length
+  const hasMultiple = total > 1
+  const show = (index: number) => setCurrent((index + total) % total)
+
+  if (total === 0) return null
 
   return (
-    <div className="relative h-48 overflow-hidden group">
+    <div className="group/slider relative aspect-[16/10] overflow-hidden bg-gray-800">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={images[currentImageIndex] || "/Twise_night1.jpg"}
-        alt={`${eventTitle} - Image ${currentImageIndex + 1}`}
-        className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
+        src={images[current]}
+        alt={t("imageAlt", { title, index: current + 1, total })}
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+        className="size-full object-cover transition-transform duration-500 group-hover/card:scale-105"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-gray-900/80 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-gray-900/70 to-transparent" />
 
-      {images.length > 1 && (
+      {hasMultiple && (
         <>
+          <span className="absolute top-3 right-3 rounded-full bg-black/60 px-2 py-0.5 text-xs font-medium text-white tabular-nums">
+            {current + 1}/{total}
+          </span>
+
           <button
-            onClick={prevImage}
-            className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+            type="button"
+            onClick={() => show(current - 1)}
+            aria-label={t("previousImage")}
+            className={`${ARROW_CLASS} left-2`}
           >
-            <ChevronLeft className="w-4 h-4" />
+            <ChevronLeft className="size-4" aria-hidden />
           </button>
           <button
-            onClick={nextImage}
-            className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+            type="button"
+            onClick={() => show(current + 1)}
+            aria-label={t("nextImage")}
+            className={`${ARROW_CLASS} right-2`}
           >
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="size-4" aria-hidden />
           </button>
+
+          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
+            {images.map((image, index) => (
+              <button
+                key={image}
+                type="button"
+                onClick={() => show(index)}
+                aria-label={t("goToImage", { index: index + 1 })}
+                aria-current={index === current}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  index === current ? "w-4 bg-orange-500" : "w-1.5 bg-white/50 hover:bg-white/80"
+                }`}
+              />
+            ))}
+          </div>
         </>
-      )}
-
-      {images.length > 1 && (
-        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1">
-          {images.map((_, index) => (
-            <button
-              key={index}
-              onClick={(e) => goToImage(index, e)}
-              className={`w-2 h-2 rounded-full transition-all duration-200 ${
-                index === currentImageIndex ? "bg-orange-500" : "bg-white/50 hover:bg-white/70"
-              }`}
-            />
-          ))}
-        </div>
-      )}
-
-      {images.length > 1 && (
-        <div className="absolute top-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded-full flex items-center gap-1">
-          <Eye className="w-3 h-3" />
-          {images.length}
-        </div>
       )}
     </div>
   )

@@ -48,6 +48,17 @@
     "titleWhite": "Events I've",
     "titleOrange": "Participated",
     "paragraph": "Here are some of the amazing events, conferences, and workshops I've been part of, sharing knowledge and connecting with the community.",
+    "controls": {
+      "label": "Events I've participated in",
+      "previous": "Previous event",
+      "next": "Next event",
+      "pause": "Pause scrolling",
+      "play": "Resume scrolling",
+      "previousImage": "Previous photo",
+      "nextImage": "Next photo",
+      "goToImage": "Show photo {index}",
+      "imageAlt": "{title} – photo {index} of {total}"
+    },
     "items": {
       "1": {
         "description": "Developed a smart surveillance system to detect violence using YOLOv8, MediaPipe, and posture/movement analysis. Worked with a fantastic team and presented the project at TWISE Night."

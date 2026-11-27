@@ -48,6 +48,17 @@
     "titleWhite": "Événements auxquels",
     "titleOrange": "j'ai participé",
     "paragraph": "Voici quelques-uns des événements, conférences et ateliers formidables auxquels j'ai participé, en partageant mes connaissances et en me connectant avec la communauté.",
+    "controls": {
+      "label": "Événements auxquels j'ai participé",
+      "previous": "Événement précédent",
+      "next": "Événement suivant",
+      "pause": "Mettre le défilement en pause",
+      "play": "Reprendre le défilement",
+      "previousImage": "Photo précédente",
+      "nextImage": "Photo suivante",
+      "goToImage": "Afficher la photo {index}",
+      "imageAlt": "{title} – photo {index} sur {total}"
+    },
     "items": {
       "1": {
         "description": "Développement d'un système de surveillance intelligent pour détecter la violence à l'aide de YOLOv8, MediaPipe et de l'analyse de posture/mouvement. Travail en équipe formidable, avec présentation du projet lors de la TWISE Night."

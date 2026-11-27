@@ -35,7 +35,7 @@ export async function generateMetadata({
     title: t("title"),
     description: t("description"),
     icons: {
-      icon: "/dalel1.jpeg",
+      icon: "/dalel.jpg",
     },
   };
 }

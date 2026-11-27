@@ -122,9 +122,9 @@ export const events: Event[] = [
     date: "2025",
     location: "ISIMM, Monastir",
     images: [
-      "Twise_night1.jpg?height=300&width=400",
-      "Twise_night2.jpg?height=300&width=400&text=Collaboration",
-      "Twise_night3.jpg?height=300&width=400&text=Design Systems",
+      "/Twise_night1.jpg?height=300&width=400",
+      "/Twise_night2.jpg?height=300&width=400&text=Collaboration",
+      "/Twise_night3.jpg?height=300&width=400&text=Design Systems",
     ],
   },
   {

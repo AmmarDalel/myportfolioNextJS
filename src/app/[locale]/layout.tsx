@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { Analytics } from "@vercel/analytics/next";
 import "../globals.css";
 import Navbar from "@/components/Navbar";
 import { routing } from "@/i18n/routing";
@@ -35,7 +36,7 @@ export async function generateMetadata({
     title: t("title"),
     description: t("description"),
     icons: {
-      icon: "/dalel1.jpeg",
+      icon: "/dalel.jpg",
     },
   };
 }
@@ -64,6 +65,7 @@ export default async function RootLayout({
           <Navbar />
           {children}
         </NextIntlClientProvider>
+        <Analytics />
       </body>
     </html>
   );

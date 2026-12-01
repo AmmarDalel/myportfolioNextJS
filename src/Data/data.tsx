@@ -117,14 +117,25 @@ export interface Event {
 
 export const events: Event[] = [
   {
+    id: 7,
+    title: "Knowledge Day 2026 – Software Engineering Degree Award",
+    date: "September 2026",
+    location: "Ksar Hellal, Monastir",
+    images: [
+      "/takrim1.jpg?height=300&width=400",
+      "/takrim2.jpg?height=300&width=400",
+      "/takrim3.jpeg?height=300&width=400",
+    ],
+  },
+  {
     id: 1,
     title: "Violence Detection System – TWISE Night",
     date: "2025",
     location: "ISIMM, Monastir",
     images: [
-      "Twise_night1.jpg?height=300&width=400",
-      "Twise_night2.jpg?height=300&width=400&text=Collaboration",
-      "Twise_night3.jpg?height=300&width=400&text=Design Systems",
+      "/Twise_night1.jpg?height=300&width=400",
+      "/Twise_night2.jpg?height=300&width=400&text=Collaboration",
+      "/Twise_night3.jpg?height=300&width=400&text=Design Systems",
     ],
   },
   {
@@ -442,12 +453,12 @@ export const quickLinks = [
   { key: "gallery", href: "#gallery" },
 ];
 
+export const linkedinUrl = "https://www.linkedin.com/in/dalel-ammar-b0544a234/";
+export const githubUrl = "https://github.com/AmmarDalel";
+
 export const socialLinks = [
-  {
-    name: "LinkedIn",
-    href: "https://www.linkedin.com/in/dalel-ammar-b0544a234/",
-  },
-  { name: "GitHub", href: "https://github.com/AmmarDalel" },
+  { name: "LinkedIn", href: linkedinUrl },
+  { name: "GitHub", href: githubUrl },
   { name: "Instagram", href: "https://www.instagram.com/dalel.ammar/" },
   { name: "Facebook", href: "https://www.facebook.com/dalel.ammar.961" },
 ];

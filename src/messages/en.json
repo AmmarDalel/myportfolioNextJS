@@ -48,6 +48,19 @@
     "titleWhite": "Events I've",
     "titleOrange": "Participated",
     "paragraph": "Here are some of the amazing events, conferences, and workshops I've been part of, sharing knowledge and connecting with the community.",
+    "controls": {
+      "label": "Events I've participated in",
+      "previous": "Previous event",
+      "next": "Next event",
+      "pause": "Pause scrolling",
+      "play": "Resume scrolling",
+      "previousImage": "Previous photo",
+      "nextImage": "Next photo",
+      "goToImage": "Show photo {index}",
+      "imageAlt": "{title} – photo {index} of {total}",
+      "viewDetails": "View details",
+      "close": "Close"
+    },
     "items": {
       "1": {
         "description": "Developed a smart surveillance system to detect violence using YOLOv8, MediaPipe, and posture/movement analysis. Worked with a fantastic team and presented the project at TWISE Night."
@@ -66,6 +79,9 @@
       },
       "6": {
         "description": "Served as a jury member during the Science Festival. Evaluated projects in robotics and AI presented by young students. Celebrated innovation and promoted STEM education with ARSII and AMED."
+      },
+      "7": {
+        "description": "Honored at the 67th Knowledge Day ceremony in Ksar Hellal 🎓 on September 11, 2026, receiving a trophy for earning my Software Engineering degree, presented by Mr. Issa Moussa, Governor of Monastir 🏆. Thanks to the Ksar Hellal municipality and the organizers. A success celebrated today, new ambitions for tomorrow."
       }
     }
   },

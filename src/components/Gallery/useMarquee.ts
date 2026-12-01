@@ -1,7 +1,11 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
-import type { FocusEvent as ReactFocusEvent, PointerEvent as ReactPointerEvent } from "react"
+import type {
+  FocusEvent as ReactFocusEvent,
+  MouseEvent as ReactMouseEvent,
+  PointerEvent as ReactPointerEvent,
+} from "react"
 import { animate, useAnimationFrame, useInView, useMotionValue, useReducedMotion } from "motion/react"
 import type { PanInfo } from "motion/react"
 
@@ -9,6 +13,7 @@ const DEFAULT_SPEED = 40 // px per second
 const MAX_FRAME_DELTA_MS = 50 // avoids a jump after the tab was in the background
 const REVEAL_MARGIN = 48 // keeps a focused item clear of the faded edges
 const ITEM_SELECTOR = "[data-marquee-item]"
+const CLICK_TOLERANCE = 10 // px a pointer may move and still count as a click
 
 const wrap = (min: number, max: number, value: number) => {
   const range = max - min
@@ -18,6 +23,8 @@ const wrap = (min: number, max: number, value: number) => {
 type UseMarqueeOptions = {
   itemCount: number
   speed?: number
+  /** Stops auto-scroll from outside, e.g. while a details dialog is open. */
+  isHeld?: boolean
 }
 
 /**
@@ -28,7 +35,8 @@ type UseMarqueeOptions = {
  * loop is seamless. Auto-scroll stops while the user hovers, drags, navigates
  * with the keyboard, pauses it, scrolls it out of view, or prefers reduced motion.
  */
-export function useMarquee({ itemCount, speed = DEFAULT_SPEED }: UseMarqueeOptions) {
+export function useMarquee({ itemCount, speed = DEFAULT_SPEED, isHeld = false }: UseMarqueeOptions) {
+  const justPanned = useRef(false)
   const viewportRef = useRef<HTMLDivElement>(null)
   const groupRef = useRef<HTMLUListElement>(null)
   const groupWidth = useRef(0)
@@ -40,11 +48,19 @@ export function useMarquee({ itemCount, speed = DEFAULT_SPEED }: UseMarqueeOptio
   const [isHovered, setIsHovered] = useState(false)
   const [isFocused, setIsFocused] = useState(false)
   const [isDragging, setIsDragging] = useState(false)
+  const [isPressed, setIsPressed] = useState(false)
 
   const prefersReducedMotion = useReducedMotion() ?? false
   const isInView = useInView(viewportRef)
   const isRunning =
-    !prefersReducedMotion && isInView && !isPaused && !isHovered && !isFocused && !isDragging
+    !prefersReducedMotion &&
+    isInView &&
+    !isHeld &&
+    !isPaused &&
+    !isHovered &&
+    !isFocused &&
+    !isDragging &&
+    !isPressed
 
   const setOffset = useCallback(
     (value: number) => {
@@ -133,7 +149,10 @@ export function useMarquee({ itemCount, speed = DEFAULT_SPEED }: UseMarqueeOptio
       onPointerEnter: (event: ReactPointerEvent) => {
         if (event.pointerType === "mouse") setIsHovered(true)
       },
-      onPointerLeave: () => setIsHovered(false),
+      onPointerLeave: () => {
+        setIsHovered(false)
+        setIsPressed(false)
+      },
       onFocus: (event: ReactFocusEvent<HTMLElement>) => {
         // Only keyboard focus pauses the marquee; a mouse click must not freeze it.
         if (!event.target.matches(":focus-visible")) return
@@ -143,12 +162,34 @@ export function useMarquee({ itemCount, speed = DEFAULT_SPEED }: UseMarqueeOptio
       onBlur: (event: ReactFocusEvent<HTMLElement>) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setIsFocused(false)
       },
+      // Holding a finger or the mouse button down stops the track, so a tap lands
+      // on the card that was under the pointer instead of one that slid in.
+      onPointerDown: () => {
+        justPanned.current = false
+        setIsPressed(true)
+      },
+      onPointerUp: () => setIsPressed(false),
+      onPointerCancel: () => setIsPressed(false),
+      // A real drag that ends over a card must not open it; a few pixels of
+      // jitter during a click must not swallow the click either.
+      onClickCapture: (event: ReactMouseEvent) => {
+        if (!justPanned.current) return
+        justPanned.current = false
+        event.preventDefault()
+        event.stopPropagation()
+      },
       onPanStart: () => {
         stopNudge()
         setIsDragging(true)
       },
-      onPan: (_event: globalThis.PointerEvent, info: PanInfo) => setOffset(x.get() + info.delta.x),
-      onPanEnd: () => setIsDragging(false),
+      onPan: (_event: globalThis.PointerEvent, info: PanInfo) => {
+        if (Math.abs(info.offset.x) > CLICK_TOLERANCE) justPanned.current = true
+        setOffset(x.get() + info.delta.x)
+      },
+      onPanEnd: () => {
+        setIsDragging(false)
+        setIsPressed(false)
+      },
     },
   }
 }

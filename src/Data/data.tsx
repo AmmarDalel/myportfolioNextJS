@@ -117,6 +117,17 @@ export interface Event {
 
 export const events: Event[] = [
   {
+    id: 7,
+    title: "Knowledge Day 2026 – Software Engineering Degree Award",
+    date: "September 2026",
+    location: "Ksar Hellal, Monastir",
+    images: [
+      "/takrim1.jpg?height=300&width=400",
+      "/takrim2.jpg?height=300&width=400",
+      "/takrim3.jpeg?height=300&width=400",
+    ],
+  },
+  {
     id: 1,
     title: "Violence Detection System – TWISE Night",
     date: "2025",

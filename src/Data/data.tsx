@@ -453,12 +453,12 @@ export const quickLinks = [
   { key: "gallery", href: "#gallery" },
 ];
 
+export const linkedinUrl = "https://www.linkedin.com/in/dalel-ammar-b0544a234/";
+export const githubUrl = "https://github.com/AmmarDalel";
+
 export const socialLinks = [
-  {
-    name: "LinkedIn",
-    href: "https://www.linkedin.com/in/dalel-ammar-b0544a234/",
-  },
-  { name: "GitHub", href: "https://github.com/AmmarDalel" },
+  { name: "LinkedIn", href: linkedinUrl },
+  { name: "GitHub", href: githubUrl },
   { name: "Instagram", href: "https://www.instagram.com/dalel.ammar/" },
   { name: "Facebook", href: "https://www.facebook.com/dalel.ammar.961" },
 ];

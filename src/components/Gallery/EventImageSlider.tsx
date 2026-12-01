@@ -10,9 +10,10 @@ const ARROW_CLASS =
 type Props = {
   images: string[]
   title: string
+  tabIndex?: number
 }
 
-export default function EventImageSlider({ images, title }: Props) {
+export default function EventImageSlider({ images, title, tabIndex }: Props) {
   const t = useTranslations("Events.controls")
   const [current, setCurrent] = useState(0)
 
@@ -44,6 +45,7 @@ export default function EventImageSlider({ images, title }: Props) {
           <button
             type="button"
             onClick={() => show(current - 1)}
+            tabIndex={tabIndex}
             aria-label={t("previousImage")}
             className={`${ARROW_CLASS} left-2`}
           >
@@ -52,6 +54,7 @@ export default function EventImageSlider({ images, title }: Props) {
           <button
             type="button"
             onClick={() => show(current + 1)}
+            tabIndex={tabIndex}
             aria-label={t("nextImage")}
             className={`${ARROW_CLASS} right-2`}
           >
@@ -64,6 +67,7 @@ export default function EventImageSlider({ images, title }: Props) {
                 key={image}
                 type="button"
                 onClick={() => show(index)}
+                tabIndex={tabIndex}
                 aria-label={t("goToImage", { index: index + 1 })}
                 aria-current={index === current}
                 className={`h-1.5 rounded-full transition-all duration-300 ${

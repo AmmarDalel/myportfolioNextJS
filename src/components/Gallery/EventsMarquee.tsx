@@ -1,27 +1,36 @@
 "use client"
 
+import { useState } from "react"
 import { useTranslations } from "next-intl"
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react"
 import { motion } from "motion/react"
 import type { Event } from "@/Data/data"
 import EventCard from "./EventCard"
+import EventDetailsModal from "./EventDetailsModal"
 import { useMarquee } from "./useMarquee"
 
 const GROUP_CLASS = "flex gap-6 pr-6"
 const CONTROL_CLASS =
   "inline-flex size-10 items-center justify-center rounded-full border border-white/15 text-gray-300 transition-colors hover:border-orange-500 hover:bg-orange-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
 
-function EventItems({ events }: { events: Event[] }) {
+type EventItemsProps = {
+  events: Event[]
+  onOpen: (event: Event) => void
+  isClone?: boolean
+}
+
+function EventItems({ events, onOpen, isClone = false }: EventItemsProps) {
   return events.map((event) => (
     <li key={event.id} data-marquee-item className="w-[19rem] shrink-0 sm:w-[22rem]">
-      <EventCard event={event} />
+      <EventCard event={event} onOpen={onOpen} isClone={isClone} />
     </li>
   ))
 }
 
 export default function EventsMarquee({ events }: { events: Event[] }) {
   const t = useTranslations("Events.controls")
-  const marquee = useMarquee({ itemCount: events.length })
+  const [selectedEvent, setSelectedEvent] = useState<Event | null>(null)
+  const marquee = useMarquee({ itemCount: events.length, isHeld: selectedEvent !== null })
 
   return (
     <motion.div
@@ -41,11 +50,13 @@ export default function EventsMarquee({ events }: { events: Event[] }) {
       >
         <motion.div className="flex w-max will-change-transform" style={{ x: marquee.x }}>
           <ul ref={marquee.groupRef} className={GROUP_CLASS}>
-            <EventItems events={events} />
+            <EventItems events={events} onOpen={setSelectedEvent} />
           </ul>
           {Array.from({ length: marquee.cloneCount }, (_, index) => (
-            <ul key={index} className={GROUP_CLASS} aria-hidden inert>
-              <EventItems events={events} />
+            // Copies stay clickable (they are what fills the right side of the loop) but
+            // are hidden from screen readers and skipped by Tab, so nothing is announced twice.
+            <ul key={index} className={GROUP_CLASS} aria-hidden>
+              <EventItems events={events} onOpen={setSelectedEvent} isClone />
             </ul>
           ))}
         </motion.div>
@@ -73,6 +84,8 @@ export default function EventsMarquee({ events }: { events: Event[] }) {
           <ChevronRight className="size-4" aria-hidden />
         </button>
       </div>
+
+      <EventDetailsModal event={selectedEvent} onClose={() => setSelectedEvent(null)} />
     </motion.div>
   )
 }

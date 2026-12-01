@@ -57,7 +57,9 @@
       "previousImage": "Photo précédente",
       "nextImage": "Photo suivante",
       "goToImage": "Afficher la photo {index}",
-      "imageAlt": "{title} – photo {index} sur {total}"
+      "imageAlt": "{title} – photo {index} sur {total}",
+      "viewDetails": "Voir les détails",
+      "close": "Fermer"
     },
     "items": {
       "1": {

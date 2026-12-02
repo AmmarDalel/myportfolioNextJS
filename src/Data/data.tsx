@@ -470,6 +470,7 @@ export type ProjectCategory = (typeof categories)[number];
 //footer
 export const quickLinks = [
   { key: "about", href: "#about" },
+  { key: "recognition", href: "#recognition" },
   { key: "skills", href: "#skills" },
   { key: "projects", href: "#projects" },
   { key: "gallery", href: "#gallery" },

@@ -107,6 +107,28 @@ export const skills: Skill[] = [
   },
 ];
 
+export interface Membership {
+  /** Key of the texts under `Memberships.items` in the message files. */
+  id: string;
+  /** Month the membership started, as `YYYY-MM`; formatted per locale. */
+  since: string;
+  image: {
+    src: string;
+    width: number;
+    height: number;
+    /** CSS `object-position` keeping the subject in frame when cropped. */
+    focus?: string;
+  };
+}
+
+export const memberships: Membership[] = [
+  {
+    id: "oit",
+    since: "2026-12",
+    image: { src: "/iot_inscrit.jpeg", width: 923, height: 1280, focus: "50% 85%" },
+  },
+];
+
 export interface Event {
   id: number;
   title: string;

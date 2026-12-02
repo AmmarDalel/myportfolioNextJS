@@ -20,6 +20,21 @@
     "phoneLabel": "Phone:",
     "emailLabel": "Email:"
   },
+  "Memberships": {
+    "titleWhite": "Professional Memberships",
+    "titleOrange": "& Recognition",
+    "paragraph": "The professional bodies I belong to and the milestones that mark my journey as a software engineer.",
+    "items": {
+      "oit": {
+        "title": "Member of the Tunisian Engineers Order (OIT)",
+        "role": "Member",
+        "organization": "Tunisian Engineers Order · Ordre des Ingénieurs Tunisiens",
+        "location": "Tunisia",
+        "description": "Officially registered with the Tunisian Engineers Order (Ordre des Ingénieurs Tunisiens), marking an important milestone in my professional journey as a software engineer.",
+        "imageAlt": "Dalel Ammar holding her Tunisian Engineers Order membership card in front of the Tunis clock tower"
+      }
+    }
+  },
   "Buttons": {
     "contactMe": "Contact me",
     "downloadResume": "Download my resume"

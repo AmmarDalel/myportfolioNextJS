@@ -5,6 +5,7 @@
   },
   "Nav": {
     "about": "À propos",
+    "recognition": "Distinctions",
     "gallery": "Galerie",
     "skills": "Compétences",
     "projects": "Projets",
@@ -19,6 +20,21 @@
     "nameLabel": "Nom :",
     "phoneLabel": "Téléphone :",
     "emailLabel": "Email :"
+  },
+  "Memberships": {
+    "titleWhite": "Adhésions professionnelles",
+    "titleOrange": "& distinctions",
+    "paragraph": "Les organismes professionnels dont je fais partie et les étapes qui jalonnent mon parcours d’ingénieure logiciel.",
+    "items": {
+      "oit": {
+        "title": "Membre de l’Ordre des Ingénieurs Tunisiens (OIT)",
+        "role": "Membre",
+        "organization": "Ordre des Ingénieurs Tunisiens · Tunisian Engineers Order",
+        "location": "Tunisie",
+        "description": "Inscription officielle à l’Ordre des Ingénieurs Tunisiens, une étape importante de mon parcours professionnel en tant qu’ingénieure logiciel.",
+        "imageAlt": "Dalel Ammar tenant sa carte de membre de l’Ordre des Ingénieurs Tunisiens devant l’horloge de Tunis"
+      }
+    }
   },
   "Buttons": {
     "contactMe": "Me contacter",

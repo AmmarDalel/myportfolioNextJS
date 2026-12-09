@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { ArrowRight, ExternalLink, Github } from "lucide-react"
 import ProjectImageSlider from "./ProjectImageSlider"
+import ProjectStatusBadge from "./ProjectStatusBadge"
 import { Link } from "@/i18n/navigation"
 import { Project } from "@/Data/data"
 
@@ -28,11 +29,14 @@ export default function ProjectCard({ project }: { project: Project }) {
           <Badge variant="secondary" className="bg-gray-700 text-gray-300">
             {t(`categories.${project.category}`)}
           </Badge>
-          {project.featured && (
-            <Badge className="bg-orange-500 hover:bg-orange-600 text-white">
-              {t("featured")}
-            </Badge>
-          )}
+          <div className="flex items-center gap-2">
+            <ProjectStatusBadge status={project.status} label={t("status.inProgress")} />
+            {project.featured && (
+              <Badge className="bg-orange-500 hover:bg-orange-600 text-white">
+                {t("featured")}
+              </Badge>
+            )}
+          </div>
         </div>
 
         <Link href={`/projects/${project.id}`}>

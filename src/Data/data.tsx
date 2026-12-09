@@ -222,6 +222,8 @@ export const events: Event[] = [
   },
 ];
 
+export type ProjectStatus = "completed" | "inProgress";
+
 export interface Project {
   id: number;
   title: string;
@@ -231,9 +233,29 @@ export interface Project {
   demoUrl?: string;
   githubUrl?: string;
   featured: boolean;
+  /** Defaults to "completed" when omitted. */
+  status?: ProjectStatus;
 }
 
 export const projects: Project[] = [
+  {
+    id: 11,
+    title: "Nexus AI",
+    category: "webDevelopment",
+    status: "inProgress",
+    technologies: [
+      "NestJS",
+      "React.js",
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Generative AI",
+      "REST API",
+    ],
+    images: ["/nexus-ai1.webp"],
+    githubUrl: "https://github.com/AmmarDalel/nexus-ai",
+    featured: false,
+  },
   {
     id: 0,
     title: "EliteVerse Platform",

@@ -111,6 +111,9 @@
     "code": "Code",
     "details": "Détails",
     "featured": "En vedette",
+    "status": {
+      "inProgress": "En cours"
+    },
     "moreTech": "+{count} de plus",
     "categories": {
       "all": "Tous",
@@ -163,6 +166,10 @@
       "10": {
         "description": "",
         "longDescription": ""
+      },
+      "11": {
+        "description": "Plateforme SaaS d’agents IA conversationnels",
+        "longDescription": "Nexus AI est une plateforme SaaS que je conçois et développe actuellement pour créer et gérer des agents IA conversationnels connectés à plusieurs canaux : Instagram, Facebook Messenger, WhatsApp et Website Chat. Elle automatise les interactions clients pour permettre aux entreprises de répondre à leurs clients sur tous leurs canaux depuis un seul espace.\n\nLa plateforme repose sur un backend NestJS exposant une API REST, des frontends React.js et Next.js en TypeScript, une base de données PostgreSQL et l’IA générative pour animer les agents. Le projet est actuellement en cours de développement."
       }
     }
   },

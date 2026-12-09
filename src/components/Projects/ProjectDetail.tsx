@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import ProjectGallery from "./ProjectGallery";
+import ProjectStatusBadge from "./ProjectStatusBadge";
 import { Link } from "@/i18n/navigation";
 import { Project } from "@/Data/data";
 
@@ -39,6 +40,7 @@ export default async function ProjectDetail({
           <Badge variant="secondary" className="bg-gray-700 text-gray-300">
             {tProjects(`categories.${project.category}`)}
           </Badge>
+          <ProjectStatusBadge status={project.status} label={tProjects("status.inProgress")} />
           {project.featured && (
             <Badge className="bg-orange-500 hover:bg-orange-600 text-white">
               {tProjects("featured")}

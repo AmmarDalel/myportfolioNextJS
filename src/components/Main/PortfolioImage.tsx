@@ -18,6 +18,8 @@ const ProfileImage = () => {
               alt={`${name} ${lastname}`}
               width={400}
               height={400}
+              sizes="(min-width: 1024px) 384px, 320px"
+              priority
               className="w-full h-full object-cover"
             />
           </div>

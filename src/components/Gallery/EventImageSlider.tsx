@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { useState } from "react"
 import { useTranslations } from "next-intl"
 import { ChevronLeft, ChevronRight } from "lucide-react"
@@ -25,14 +26,13 @@ export default function EventImageSlider({ images, title, tabIndex }: Props) {
 
   return (
     <div className="group/slider relative aspect-[16/10] overflow-hidden bg-gray-800">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <Image
         src={images[current]}
         alt={t("imageAlt", { title, index: current + 1, total })}
-        loading="lazy"
-        decoding="async"
+        fill
+        sizes="(min-width: 640px) 352px, 304px"
         draggable={false}
-        className="size-full object-cover transition-transform duration-500 group-hover/card:scale-105"
+        className="object-cover transition-transform duration-500 group-hover/card:scale-105"
       />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-gray-900/70 to-transparent" />
 
@@ -61,7 +61,7 @@ export default function EventImageSlider({ images, title, tabIndex }: Props) {
             <ChevronRight className="size-4" aria-hidden />
           </button>
 
-          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
+          <div className="absolute bottom-1 left-1/2 flex -translate-x-1/2">
             {images.map((image, index) => (
               <button
                 key={image}
@@ -70,10 +70,14 @@ export default function EventImageSlider({ images, title, tabIndex }: Props) {
                 tabIndex={tabIndex}
                 aria-label={t("goToImage", { index: index + 1 })}
                 aria-current={index === current}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  index === current ? "w-4 bg-orange-500" : "w-1.5 bg-white/50 hover:bg-white/80"
-                }`}
-              />
+                className="group/dot flex h-6 min-w-6 items-center justify-center"
+              >
+                <span
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    index === current ? "w-4 bg-orange-500" : "w-1.5 bg-white/50 group-hover/dot:bg-white/80"
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </>

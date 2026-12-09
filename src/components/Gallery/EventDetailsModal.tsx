@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { useEffect, useRef, useState } from "react"
 import type { KeyboardEvent as ReactKeyboardEvent } from "react"
 import { useTranslations } from "next-intl"
@@ -66,11 +67,12 @@ export default function EventDetailsModal({ event, onClose }: Props) {
         <div className="flex max-h-[92dvh] flex-col lg:flex-row">
           <div className="relative flex shrink-0 flex-col bg-black lg:w-3/5">
             <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[32rem] lg:flex-1">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src={images[current]}
                 alt={t("controls.imageAlt", { title: event.title, index: current + 1, total })}
-                className="absolute inset-0 size-full object-contain"
+                fill
+                sizes="(min-width: 1024px) 615px, 94vw"
+                className="object-contain"
               />
 
               {hasMultiple && (
@@ -107,14 +109,13 @@ export default function EventDetailsModal({ event, onClose }: Props) {
                     onClick={() => show(index)}
                     aria-label={t("controls.goToImage", { index: index + 1 })}
                     aria-current={index === current}
-                    className={`h-14 w-20 shrink-0 overflow-hidden rounded-md border-2 transition ${
+                    className={`relative h-14 w-20 shrink-0 overflow-hidden rounded-md border-2 transition ${
                       index === current
                         ? "border-orange-500"
                         : "border-transparent opacity-60 hover:opacity-100"
                     }`}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={image} alt="" loading="lazy" className="size-full object-cover" />
+                    <Image src={image} alt="" fill sizes="80px" className="object-cover" />
                   </button>
                 ))}
               </div>

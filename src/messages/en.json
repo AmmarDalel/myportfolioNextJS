@@ -10,7 +10,10 @@
     "skills": "Skills",
     "projects": "Projects",
     "contacts": "Contacts",
-    "letsTalk": "Let's Talk"
+    "letsTalk": "Let's Talk",
+    "mainNavigation": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "About": {
     "title": "About Me",

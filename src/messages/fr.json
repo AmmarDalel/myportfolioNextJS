@@ -10,7 +10,10 @@
     "skills": "Compétences",
     "projects": "Projets",
     "contacts": "Contact",
-    "letsTalk": "Discutons"
+    "letsTalk": "Discutons",
+    "mainNavigation": "Navigation principale",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu"
   },
   "About": {
     "title": "À propos de moi",

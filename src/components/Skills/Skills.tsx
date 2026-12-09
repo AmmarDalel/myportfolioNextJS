@@ -20,7 +20,7 @@ export default async function SkillsSection() {
               className="bg-gray-800/50 border-gray-700 hover:border-gray-600 transition-all duration-300 hover:transform hover:scale-105"
             >
               <CardContent className="p-6  text-center">
-                <div className="flex justify-center items-center text-6xl mb-4">{skill.icon}</div>
+                <div className="flex justify-center items-center text-6xl mb-4" aria-hidden>{skill.icon}</div>
 
                 <h3 className="text-xl font-semibold mb-6 text-white">{t(`items.${skill.id}`)}</h3>
 

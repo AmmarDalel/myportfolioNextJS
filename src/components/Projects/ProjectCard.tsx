@@ -77,7 +77,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             <Button
               size="sm"
               variant="outline"
-              className="border-gray-600 text-gray-300 hover:bg-gray-800 hover:text-white flex items-center gap-2"
+              className="border-gray-600 bg-transparent text-gray-300 hover:bg-gray-800 hover:text-white flex items-center gap-2"
               onClick={() => window.open(project.githubUrl, "_blank")}
             >
               <Github className="w-4 h-4" />

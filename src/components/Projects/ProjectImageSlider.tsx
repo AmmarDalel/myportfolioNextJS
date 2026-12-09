@@ -63,7 +63,7 @@ function ProjectImageSlider({ images, projectTitle, href }: Props) {
           <div className="absolute bottom-1 left-1/2 -translate-x-1/2 flex">
             {images.map((image, index) => (
               <button
-                key={image}
+                key={`${index}-${image}`}
                 type="button"
                 onClick={() => show(index)}
                 aria-label={t("goToImage", { index: index + 1 })}

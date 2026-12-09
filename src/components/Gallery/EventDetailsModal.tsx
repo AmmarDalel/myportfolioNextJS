@@ -104,7 +104,7 @@ export default function EventDetailsModal({ event, onClose }: Props) {
               <div className="flex gap-2 overflow-x-auto bg-gray-950 p-3">
                 {images.map((image, index) => (
                   <button
-                    key={image}
+                    key={`${index}-${image}`}
                     type="button"
                     onClick={() => show(index)}
                     aria-label={t("controls.goToImage", { index: index + 1 })}

@@ -64,7 +64,7 @@ export default function EventImageSlider({ images, title, tabIndex }: Props) {
           <div className="absolute bottom-1 left-1/2 flex -translate-x-1/2">
             {images.map((image, index) => (
               <button
-                key={image}
+                key={`${index}-${image}`}
                 type="button"
                 onClick={() => show(index)}
                 tabIndex={tabIndex}

@@ -17,13 +17,15 @@ export default async function Home({
 
   return (
     <>
-      <BackgroundBeamsWithCollision className="min-h-screen">
-        <Main />
-      </BackgroundBeamsWithCollision>
-      <Memberships />
-      <Gallery />
-      <SkillsSection />
-      <Projects />
+      <main>
+        <BackgroundBeamsWithCollision className="min-h-screen">
+          <Main />
+        </BackgroundBeamsWithCollision>
+        <Memberships />
+        <Gallery />
+        <SkillsSection />
+        <Projects />
+      </main>
       <Footer />
     </>
   );

@@ -23,7 +23,7 @@ export default function LanguageSwitcher() {
           aria-current={availableLocale === locale}
           className={`px-2.5 py-1 text-xs font-semibold rounded-full transition-colors cursor-pointer ${
             availableLocale === locale
-              ? "bg-orange-500 text-white"
+              ? "bg-orange-500 text-gray-950"
               : "text-gray-400 hover:text-white"
           }`}
         >

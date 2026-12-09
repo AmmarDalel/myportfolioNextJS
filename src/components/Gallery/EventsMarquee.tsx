@@ -11,7 +11,7 @@ import { useMarquee } from "./useMarquee"
 
 const GROUP_CLASS = "flex gap-6 pr-6"
 const CONTROL_CLASS =
-  "inline-flex size-10 items-center justify-center rounded-full border border-white/15 text-gray-300 transition-colors hover:border-orange-500 hover:bg-orange-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
+  "inline-flex size-10 items-center justify-center rounded-full border border-white/15 text-gray-300 transition-colors hover:border-orange-500 hover:bg-orange-500 hover:text-gray-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
 
 type EventItemsProps = {
   events: Event[]

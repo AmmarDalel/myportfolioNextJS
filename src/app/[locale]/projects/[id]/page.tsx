@@ -57,10 +57,12 @@ export default async function ProjectDetailsPage({
   const nextProject = projects[(currentIndex + 1) % projects.length];
 
   return (
-    <ProjectDetail
-      project={project}
-      prevProject={prevProject}
-      nextProject={nextProject}
-    />
+    <main>
+      <ProjectDetail
+        project={project}
+        prevProject={prevProject}
+        nextProject={nextProject}
+      />
+    </main>
   );
 }

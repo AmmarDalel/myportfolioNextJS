@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import ProjectGallery from "./ProjectGallery";
+import ProjectStatusBadge from "./ProjectStatusBadge";
 import { Link } from "@/i18n/navigation";
 import { Project } from "@/Data/data";
 
@@ -39,8 +40,9 @@ export default async function ProjectDetail({
           <Badge variant="secondary" className="bg-gray-700 text-gray-300">
             {tProjects(`categories.${project.category}`)}
           </Badge>
+          <ProjectStatusBadge status={project.status} label={tProjects("status.inProgress")} />
           {project.featured && (
-            <Badge className="bg-orange-500 hover:bg-orange-600 text-white">
+            <Badge className="bg-orange-500 hover:bg-orange-600 text-gray-950">
               {tProjects("featured")}
             </Badge>
           )}
@@ -85,7 +87,7 @@ export default async function ProjectDetail({
                 {project.demoUrl && (
                   <Button
                     asChild
-                    className="bg-orange-500 hover:bg-orange-600 text-white w-full"
+                    className="bg-orange-500 hover:bg-orange-600 text-gray-950 w-full"
                   >
                     <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
                       <ExternalLink className="w-4 h-4" />
@@ -97,7 +99,7 @@ export default async function ProjectDetail({
                   <Button
                     asChild
                     variant="outline"
-                    className="border-gray-600 text-gray-300 hover:bg-gray-800 hover:text-white w-full"
+                    className="border-gray-600 bg-transparent text-gray-300 hover:bg-gray-800 hover:text-white w-full"
                   >
                     <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
                       <Github className="w-4 h-4" />
@@ -115,7 +117,7 @@ export default async function ProjectDetail({
             href={`/projects/${prevProject.id}`}
             className="group flex flex-col gap-1 p-4 rounded-lg border border-gray-800 hover:border-orange-500/50 transition-colors"
           >
-            <span className="text-xs text-gray-500 flex items-center gap-1">
+            <span className="text-xs text-gray-400 flex items-center gap-1">
               <ArrowLeft className="w-3 h-3" /> {t("previous")}
             </span>
             <span className="text-white group-hover:text-orange-500 transition-colors font-medium truncate">
@@ -126,7 +128,7 @@ export default async function ProjectDetail({
             href={`/projects/${nextProject.id}`}
             className="group flex flex-col gap-1 p-4 rounded-lg border border-gray-800 hover:border-orange-500/50 transition-colors text-right"
           >
-            <span className="text-xs text-gray-500 flex items-center justify-end gap-1">
+            <span className="text-xs text-gray-400 flex items-center justify-end gap-1">
               {t("next")} <ArrowLeft className="w-3 h-3 rotate-180" />
             </span>
             <span className="text-white group-hover:text-orange-500 transition-colors font-medium truncate">

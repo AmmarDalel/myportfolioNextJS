@@ -42,7 +42,7 @@ export default function Projects() {
             <Button
               onClick={() => setShowAll(!showAll)}
               variant='outline'
-              className='border-orange-500 text-orange-500 hover:bg-orange-500 hover:text-white px-8 py-3'
+              className='border-orange-500 bg-transparent text-orange-500 hover:bg-orange-500 hover:text-gray-950 px-8 py-3'
             >
               {showAll
                 ? t("showLess")

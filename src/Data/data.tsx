@@ -144,9 +144,9 @@ export const events: Event[] = [
     date: "September 2026",
     location: "Ksar Hellal, Monastir",
     images: [
-      "/takrim1.jpg?height=300&width=400",
-      "/takrim2.jpg?height=300&width=400",
-      "/takrim3.jpeg?height=300&width=400",
+      "/takrim1.jpg",
+      "/takrim2.jpg",
+      "/takrim3.jpeg",
     ],
   },
   {
@@ -155,9 +155,9 @@ export const events: Event[] = [
     date: "2025",
     location: "ISIMM, Monastir",
     images: [
-      "/Twise_night1.jpg?height=300&width=400",
-      "/Twise_night2.jpg?height=300&width=400&text=Collaboration",
-      "/Twise_night3.jpg?height=300&width=400&text=Design Systems",
+      "/Twise_night1.jpg",
+      "/Twise_night2.jpg",
+      "/Twise_night3.jpg",
     ],
   },
   {
@@ -167,10 +167,10 @@ export const events: Event[] = [
     date: "September-2025",
     location: "INSAT, Tunis",
     images: [
-      "/ERN1.jpg?height=300&width=400",
-      "/ERN2.jpg?height=300&width=400&text=Workshops",
-      "/ERN3.jpg?height=300&width=400&text=Exhibitions",
-      "/ERN4.jpg?height=300&width=400&text=Networking",
+      "/ERN1.jpg",
+      "/ERN2.jpg",
+      "/ERN3.jpg",
+      "/ERN4.jpg",
     ],
   },
 
@@ -180,12 +180,12 @@ export const events: Event[] = [
     date: "April-2025",
     location: "ISIMM, Monastir",
     images: [
-      "/It_Impact1.jpg?height=300&width=400",
-      "/It_Impact2.jpg?height=300&width=400&text=Collaboration",
-      "/It_Impact3.jpg?height=300&width=400&text=Design Systems",
-      "/It_Impact4.jpg?height=300&width=400",
-      "/It_Impact5.jpg?height=300&width=400&text=Collaboration",
-      "/It_Impact6.jpg?height=300&width=400&text=Design Systems",
+      "/It_Impact1.jpg",
+      "/It_Impact2.jpg",
+      "/It_Impact3.jpg",
+      "/It_Impact4.jpg",
+      "/It_Impact5.jpg",
+      "/It_Impact6.jpg",
     ],
   },
   {
@@ -194,8 +194,8 @@ export const events: Event[] = [
     date: "Jan–Feb 2025",
     location: "ISIMM, Monastir",
     images: [
-      "/dev_session1.jpg?height=300&width=400",
-      "/dev_session2.jpg?height=300&width=400&text=Collaboration",
+      "/dev_session1.jpg",
+      "/dev_session2.jpg",
     ],
   },
   {
@@ -204,8 +204,8 @@ export const events: Event[] = [
     date: "March 2024",
     location: "ISIMM, Monastir",
     images: [
-      "/cshack1.jpg?height=300&width=400",
-      "/cshack2.jpg?height=300&width=400&text=Collaboration",
+      "/cshack1.jpg",
+      "/cshack2.jpg",
     ],
   },
   {
@@ -214,13 +214,15 @@ export const events: Event[] = [
     date: "May 2025",
     location: "AMED Sahloul School, Sousse",
     images: [
-      "/Amad_event1.jpg?height=300&width=400",
-      "/Amad_event2.jpg?height=300&width=400&text=Collaboration",
-      "/Amad_event3.jpg?height=300&width=400&text=Design Systems",
-      "/Amad_event4.jpg?height=300&width=400&text=Design Systems",
+      "/Amad_event1.jpg",
+      "/Amad_event2.jpg",
+      "/Amad_event3.jpg",
+      "/Amad_event4.jpg",
     ],
   },
 ];
+
+export type ProjectStatus = "completed" | "inProgress";
 
 export interface Project {
   id: number;
@@ -231,9 +233,29 @@ export interface Project {
   demoUrl?: string;
   githubUrl?: string;
   featured: boolean;
+  /** Defaults to "completed" when omitted. */
+  status?: ProjectStatus;
 }
 
 export const projects: Project[] = [
+  {
+    id: 11,
+    title: "Nexus AI",
+    category: "webDevelopment",
+    status: "inProgress",
+    technologies: [
+      "NestJS",
+      "React.js",
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Generative AI",
+      "REST API",
+    ],
+    images: ["/nexus-ai1.webp"],
+    githubUrl: "https://github.com/AmmarDalel/nexus-ai",
+    featured: false,
+  },
   {
     id: 0,
     title: "EliteVerse Platform",
@@ -288,22 +310,22 @@ export const projects: Project[] = [
       "Zustand",
     ],
     images: [
-      "/baniera8.png?height=300&width=500&text=Dashboard",
-      "/baniera1.png?height=300&width=500&text=Banner+Management",
-      "/baniera2.png?height=300&width=500&text=Analytics",
-      "/baniera3.png?height=300&width=500&text=Analytics",
-      "/baniera4.png?height=300&width=500&text=Banner+Management",
-      "/baniera5.png?height=300&width=500&text=Banner+Management",
-      "/baniera6.png?height=300&width=500&text=Analytics",
-      "/baniera7.png?height=300&width=500&text=Analytics",
-      "/baniera8.png?height=300&width=500&text=Banner+Management",
-      "/baniera9.png?height=300&width=500&text=Banner+Management",
-      "/baniera10.png?height=300&width=500&text=Analytics",
-      "/baniera11.png?height=300&width=500&text=Analytics",
-      "/baniera12.png?height=300&width=500&text=Banner+Management",
-      "/baniera13.png?height=300&width=500&text=Banner+Management",
-      "/baniera14.png?height=300&width=500&text=Analytics",
-      "/baniera15.png?height=300&width=500&text=Analytics",
+      "/baniera8.png",
+      "/baniera1.png",
+      "/baniera2.png",
+      "/baniera3.png",
+      "/baniera4.png",
+      "/baniera5.png",
+      "/baniera6.png",
+      "/baniera7.png",
+      "/baniera8.png",
+      "/baniera9.png",
+      "/baniera10.png",
+      "/baniera11.png",
+      "/baniera12.png",
+      "/baniera13.png",
+      "/baniera14.png",
+      "/baniera15.png",
     ],
     demoUrl:
       "https://drive.google.com/file/d/1up9VmWB81f5P8B6Sqn_-DLe4kSvz-nKE/view?usp=sharing",
@@ -328,10 +350,10 @@ export const projects: Project[] = [
       "Zustand",
     ],
     images: [
-      "/todolist1.png?height=300&width=500&text=Dashboard",
-      "/todolist2.png?height=300&width=500&text=Task+List",
-      "/todolist3.png?height=300&width=500&text=Add+Task+Modal",
-      "/todolist4.png?height=300&width=500&text=Authentication+Page",
+      "/todolist1.png",
+      "/todolist2.png",
+      "/todolist3.png",
+      "/todolist4.png",
     ],
     demoUrl: "https://todo-list-nextjs-green.vercel.app/",
     githubUrl: "https://github.com/AmmarDalel/TodoList_Nextjs",
@@ -344,38 +366,39 @@ export const projects: Project[] = [
     category: "webDevelopment",
     technologies: ["React.js"],
     images: [
-      "/isimm5.png?height=300&width=500&text=Home+Page",
-      "/isimm1.png?height=300&width=500&text=Departments+Section",
-      "/isimm3.png?height=300&width=500&text=Student+Portal",
-      "/isimm4.png?height=300&width=500&text=Home+Page",
-      "/isimm2.png?height=300&width=500&text=Departments+Section",
+      "/isimm5.png",
+      "/isimm1.png",
+      "/isimm3.png",
+      "/isimm4.png",
+      "/isimm2.png",
     ],
     demoUrl: "https://isimm-web-site.vercel.app/",
     featured: false,
   },
-  {
-    id: 4,
-    title: "Personal Portfolio",
-    category: "webDesign",
-    technologies: ["React.js", "HTML", "CSS", "JavaScript"],
-    images: [
-      "/myportfolio1.png?height=300&width=500&text=Portfolio+Home",
-      "/myportfolio2.png?height=300&width=500&text=Projects+Section",
-      "/myportfolio3.png",
-      "/myportfolio4.png",
-    ],
-    demoUrl: "https://ammardalel.github.io/deploymentportfolio/",
-    githubUrl: "https://github.com/AmmarDalel",
-    featured: false,
-  },
+  // Hidden from the portfolio; uncomment to show "Personal Portfolio" again.
+  // {
+    // id: 4,
+    // title: "Personal Portfolio",
+    // category: "webDesign",
+    // technologies: ["React.js", "HTML", "CSS", "JavaScript"],
+    // images: [
+      // "/myportfolio1.png",
+      // "/myportfolio2.png",
+      // "/myportfolio3.png",
+      // "/myportfolio4.png",
+    // ],
+    // demoUrl: "https://ammardalel.github.io/deploymentportfolio/",
+    // githubUrl: "https://github.com/AmmarDalel",
+    // featured: false,
+  // },
   {
     id: 5,
     title: "Educational Website",
     category: "webDevelopment",
     technologies: ["React.js", "Node.js", "Express.js", "MySQL", "Docker"],
     images: [
-      "/jaweherkouloub1.png?height=300&width=500&text=Educational+Home",
-      "/jaweherkouloub2.png?height=300&width=500&text=Interactive+Features",
+      "/jaweherkouloub1.png",
+      "/jaweherkouloub2.png",
       "/jaweherkouloub3.png",
     ],
 
@@ -398,24 +421,26 @@ export const projects: Project[] = [
     images: ["/MERN_Auth.png"],
     featured: false,
   },
-  {
-    id: 7,
-    title: "Travel Agency Website",
-    category: "webDesign",
-    technologies: ["React.js", "CSS", "JavaScript"],
-    images: ["/flivan.png?height=300&width=500&text=Travel+Home"],
-    githubUrl: "https://github.com/AmmarDalel/flivain-React-js",
-    featured: false,
-  },
-  {
-    id: 8,
-    title: "Product CRUD App",
-    category: "webDevelopment",
-    technologies: ["HTML", "CSS", "JavaScript"],
-    images: ["/cruds app.png?height=300&width=500&text=Product+List"],
-    githubUrl: "https://github.com/AmmarDalel/CRUDS_JS",
-    featured: false,
-  },
+  // Hidden from the portfolio; uncomment to show "Travel Agency Website" again.
+  // {
+    // id: 7,
+    // title: "Travel Agency Website",
+    // category: "webDesign",
+    // technologies: ["React.js", "CSS", "JavaScript"],
+    // images: ["/flivan.png"],
+    // githubUrl: "https://github.com/AmmarDalel/flivain-React-js",
+    // featured: false,
+  // },
+  // Hidden from the portfolio; uncomment to show "Product CRUD App" again.
+  // {
+    // id: 8,
+    // title: "Product CRUD App",
+    // category: "webDevelopment",
+    // technologies: ["HTML", "CSS", "JavaScript"],
+    // images: ["/cruds app.png"],
+    // githubUrl: "https://github.com/AmmarDalel/CRUDS_JS",
+    // featured: false,
+  // },
   {
     id: 9,
     title: "Virtual Meetings App",
@@ -429,8 +454,8 @@ export const projects: Project[] = [
       "WebRTC",
     ],
     images: [
-      "/Meetapp2.png?height=300&width=500&text=Home+Page",
-      "/Meetapp1.png?height=300&width=500&text=Meeting+Room",
+      "/Meetapp2.png",
+      "/Meetapp1.png",
       "/Meetapp3.png",
       "/Meetapp4.png",
       "/Meetapp5.png",
@@ -440,21 +465,22 @@ export const projects: Project[] = [
     featured: true,
   },
 
-  {
-    id: 10,
-    title: "AD Print App",
-    category: "webDesign",
-    technologies: ["React.js", "HTML", "CSS", "TypeScript"],
-    images: [
-      "/ADPrint1.png",
-      "/ADPrint2.png",
-      "/ADPrint3.png",
-      "/ADPrint4.png",
-      "/ADPrint5.png",
-    ],
-    githubUrl: "https://github.com/AmmarDalel/ADprint/",
-    featured: false,
-  },
+  // Hidden from the portfolio; uncomment to show "AD Print App" again.
+  // {
+    // id: 10,
+    // title: "AD Print App",
+    // category: "webDesign",
+    // technologies: ["React.js", "HTML", "CSS", "TypeScript"],
+    // images: [
+      // "/ADPrint1.png",
+      // "/ADPrint2.png",
+      // "/ADPrint3.png",
+      // "/ADPrint4.png",
+      // "/ADPrint5.png",
+    // ],
+    // githubUrl: "https://github.com/AmmarDalel/ADprint/",
+    // featured: false,
+  // },
 ];
 
 export const categories = [

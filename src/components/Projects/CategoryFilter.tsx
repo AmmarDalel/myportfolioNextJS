@@ -16,7 +16,7 @@ export default function CategoryFilter({ categories, selected, onSelect }: Props
           variant={selected === category ? "default" : "outline"}
           className={`${
             selected === category
-              ? "bg-orange-500 hover:bg-orange-600 text-white"
+              ? "bg-orange-500 hover:bg-orange-600 text-gray-950"
               : "border-gray-600 text-gray-300 hover:bg-gray-800 hover:text-white"
           } transition-all duration-200`}
         >

@@ -51,7 +51,7 @@ export default function EventCard({ event, onOpen, isClone = false }: Props) {
           onClick={() => onOpen(event)}
           tabIndex={tabIndex}
           aria-haspopup="dialog"
-          className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-full border border-orange-500/60 px-4 py-2.5 text-sm font-medium text-orange-500 transition-colors group-hover/card:bg-orange-500 group-hover/card:text-white hover:bg-orange-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
+          className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-full border border-orange-500/60 px-4 py-2.5 text-sm font-medium text-orange-500 transition-colors group-hover/card:bg-orange-500 group-hover/card:text-gray-950 hover:bg-orange-500 hover:text-gray-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
         >
           {t("controls.viewDetails")}
           <ArrowRight

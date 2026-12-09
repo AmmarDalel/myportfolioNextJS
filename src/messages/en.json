@@ -10,7 +10,10 @@
     "skills": "Skills",
     "projects": "Projects",
     "contacts": "Contacts",
-    "letsTalk": "Let's Talk"
+    "letsTalk": "Let's Talk",
+    "mainNavigation": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "About": {
     "title": "About Me",
@@ -111,7 +114,17 @@
     "code": "Code",
     "details": "Details",
     "featured": "Featured",
+    "status": {
+      "inProgress": "In progress"
+    },
     "moreTech": "+{count} more",
+    "controls": {
+      "previousImage": "Previous image",
+      "nextImage": "Next image",
+      "goToImage": "Show image {index}",
+      "imageAlt": "{title} – screenshot {index} of {total}",
+      "imageCount": "{total} images"
+    },
     "categories": {
       "all": "All",
       "webDevelopment": "Web Development",
@@ -163,6 +176,10 @@
       "10": {
         "description": "",
         "longDescription": ""
+      },
+      "11": {
+        "description": "SaaS platform for conversational AI agents",
+        "longDescription": "Nexus AI is a SaaS platform I am currently designing and developing to create and manage conversational AI agents connected to multiple channels: Instagram, Facebook Messenger, WhatsApp and Website Chat. It automates customer interactions so businesses can answer their clients on every channel from a single place.\n\nThe platform is built on a NestJS backend exposing a REST API, React.js and Next.js frontends written in TypeScript, a PostgreSQL database and generative AI to power the agents. The project is still in progress."
       }
     }
   },

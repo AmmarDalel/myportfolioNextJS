@@ -12,7 +12,7 @@ export default async function ProjectNotFound() {
       <p className="text-gray-400 mb-8 max-w-md">{t("description")}</p>
       <Link
         href="/#projects"
-        className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-md transition-colors"
+        className="bg-orange-500 hover:bg-orange-600 text-gray-950 px-6 py-3 rounded-md transition-colors"
       >
         {t("backButton")}
       </Link>

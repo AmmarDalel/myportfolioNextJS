@@ -8,7 +8,7 @@ export async function Footer() {
   const tFooter = await getTranslations("Footer")
 
   return (
-    <footer className="bg-gray-900 text-white">
+    <footer id="contacts" className="bg-gray-900 text-white">
       <div className="max-w-7xl mx-auto px-6 py-12">
         {/* Main Footer Content */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-8">

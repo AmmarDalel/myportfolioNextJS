@@ -118,6 +118,13 @@
       "inProgress": "En cours"
     },
     "moreTech": "+{count} de plus",
+    "controls": {
+      "previousImage": "Image précédente",
+      "nextImage": "Image suivante",
+      "goToImage": "Afficher l’image {index}",
+      "imageAlt": "{title} – capture {index} sur {total}",
+      "imageCount": "{total} images"
+    },
     "categories": {
       "all": "Tous",
       "webDevelopment": "Développement Web",

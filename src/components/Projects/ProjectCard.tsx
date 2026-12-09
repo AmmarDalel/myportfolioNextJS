@@ -20,9 +20,11 @@ export default function ProjectCard({ project }: { project: Project }) {
         project.featured ? "ring-2 ring-orange-500/20" : ""
       }`}
     >
-      <Link href={`/projects/${project.id}`}>
-        <ProjectImageSlider images={project.images} projectTitle={project.title} />
-      </Link>
+      <ProjectImageSlider
+        images={project.images}
+        projectTitle={project.title}
+        href={`/projects/${project.id}`}
+      />
 
       <CardContent className="p-6">
         <div className="flex items-center justify-between mb-3">
@@ -65,23 +67,29 @@ export default function ProjectCard({ project }: { project: Project }) {
         <div className="flex gap-3">
           {project.demoUrl && (
             <Button
+              asChild
               size="sm"
-              className="bg-orange-500 hover:bg-orange-600 text-white flex items-center gap-2"
-              onClick={() => window.open(project.demoUrl, "_blank")}
+              className="bg-orange-500 hover:bg-orange-600 text-gray-950 flex items-center gap-2"
             >
-              <ExternalLink className="w-4 h-4" />
-              {t("demo")}
+              <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+                <ExternalLink className="w-4 h-4" aria-hidden />
+                {t("demo")}
+                <span className="sr-only">: {project.title}</span>
+              </a>
             </Button>
           )}
           {project.githubUrl && (
             <Button
+              asChild
               size="sm"
               variant="outline"
               className="border-gray-600 bg-transparent text-gray-300 hover:bg-gray-800 hover:text-white flex items-center gap-2"
-              onClick={() => window.open(project.githubUrl, "_blank")}
             >
-              <Github className="w-4 h-4" />
-              {t("code")}
+              <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                <Github className="w-4 h-4" aria-hidden />
+                {t("code")}
+                <span className="sr-only">: {project.title}</span>
+              </a>
             </Button>
           )}
           <Link
@@ -89,7 +97,8 @@ export default function ProjectCard({ project }: { project: Project }) {
             className="group ml-auto inline-flex items-center gap-1.5 text-sm font-semibold text-orange-500 hover:text-orange-400 transition-colors"
           >
             {t("details")}
-            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+            <span className="sr-only">: {project.title}</span>
+            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
           </Link>
         </div>
       </CardContent>

@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function ProjectGallery({
@@ -10,6 +12,7 @@ export default function ProjectGallery({
   images: string[];
   title: string;
 }) {
+  const t = useTranslations("Projects.controls");
   const [activeIndex, setActiveIndex] = useState(0);
   const hasMultiple = images.length > 1;
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -29,27 +32,30 @@ export default function ProjectGallery({
   return (
     <div className="space-y-3">
       <div className="relative aspect-video overflow-hidden rounded-xl border border-gray-700 bg-gray-800">
-        <img
-          src={images[activeIndex] || "/placeholder.svg"}
-          alt={`${title} - screenshot ${activeIndex + 1}`}
-          className="w-full h-full object-cover"
+        <Image
+          src={images[activeIndex]}
+          alt={t("imageAlt", { title, index: activeIndex + 1, total: images.length })}
+          fill
+          sizes="(min-width: 1152px) 1152px, 100vw"
+          priority
+          className="object-cover"
         />
 
         {hasMultiple && (
           <>
             <button
               onClick={() => goTo(activeIndex - 1)}
-              aria-label="Previous image"
+              aria-label={t("previousImage")}
               className="absolute left-3 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full transition-colors cursor-pointer"
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="w-5 h-5" aria-hidden />
             </button>
             <button
               onClick={() => goTo(activeIndex + 1)}
-              aria-label="Next image"
+              aria-label={t("nextImage")}
               className="absolute right-3 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full transition-colors cursor-pointer"
             >
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRight className="w-5 h-5" aria-hidden />
             </button>
             <div className="absolute bottom-3 right-3 bg-black/70 text-white text-xs px-2 py-1 rounded-full">
               {activeIndex + 1} / {images.length}
@@ -78,7 +84,7 @@ export default function ProjectGallery({
                     thumbRefs.current[index] = el;
                   }}
                   onClick={() => goTo(index)}
-                  aria-label={`Show image ${index + 1}`}
+                  aria-label={t("goToImage", { index: index + 1 })}
                   aria-current={isActive}
                   className={`relative shrink-0 snap-start w-20 h-14 sm:w-24 sm:h-16 rounded-lg overflow-hidden cursor-pointer
                     transition-all duration-200 ease-out
@@ -88,7 +94,7 @@ export default function ProjectGallery({
                         : "ring-1 ring-gray-700 opacity-60 hover:opacity-100 hover:ring-gray-500"
                     }`}
                 >
-                  <img src={image} alt="" className="w-full h-full object-cover" />
+                  <Image src={image} alt="" fill sizes="96px" className="object-cover" />
                 </button>
               );
             })}

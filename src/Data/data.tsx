@@ -375,21 +375,22 @@ export const projects: Project[] = [
     demoUrl: "https://isimm-web-site.vercel.app/",
     featured: false,
   },
-  {
-    id: 4,
-    title: "Personal Portfolio",
-    category: "webDesign",
-    technologies: ["React.js", "HTML", "CSS", "JavaScript"],
-    images: [
-      "/myportfolio1.png?height=300&width=500&text=Portfolio+Home",
-      "/myportfolio2.png?height=300&width=500&text=Projects+Section",
-      "/myportfolio3.png",
-      "/myportfolio4.png",
-    ],
-    demoUrl: "https://ammardalel.github.io/deploymentportfolio/",
-    githubUrl: "https://github.com/AmmarDalel",
-    featured: false,
-  },
+  // Hidden from the portfolio; uncomment to show "Personal Portfolio" again.
+  // {
+    // id: 4,
+    // title: "Personal Portfolio",
+    // category: "webDesign",
+    // technologies: ["React.js", "HTML", "CSS", "JavaScript"],
+    // images: [
+      // "/myportfolio1.png?height=300&width=500&text=Portfolio+Home",
+      // "/myportfolio2.png?height=300&width=500&text=Projects+Section",
+      // "/myportfolio3.png",
+      // "/myportfolio4.png",
+    // ],
+    // demoUrl: "https://ammardalel.github.io/deploymentportfolio/",
+    // githubUrl: "https://github.com/AmmarDalel",
+    // featured: false,
+  // },
   {
     id: 5,
     title: "Educational Website",
@@ -420,24 +421,26 @@ export const projects: Project[] = [
     images: ["/MERN_Auth.png"],
     featured: false,
   },
-  {
-    id: 7,
-    title: "Travel Agency Website",
-    category: "webDesign",
-    technologies: ["React.js", "CSS", "JavaScript"],
-    images: ["/flivan.png?height=300&width=500&text=Travel+Home"],
-    githubUrl: "https://github.com/AmmarDalel/flivain-React-js",
-    featured: false,
-  },
-  {
-    id: 8,
-    title: "Product CRUD App",
-    category: "webDevelopment",
-    technologies: ["HTML", "CSS", "JavaScript"],
-    images: ["/cruds app.png?height=300&width=500&text=Product+List"],
-    githubUrl: "https://github.com/AmmarDalel/CRUDS_JS",
-    featured: false,
-  },
+  // Hidden from the portfolio; uncomment to show "Travel Agency Website" again.
+  // {
+    // id: 7,
+    // title: "Travel Agency Website",
+    // category: "webDesign",
+    // technologies: ["React.js", "CSS", "JavaScript"],
+    // images: ["/flivan.png?height=300&width=500&text=Travel+Home"],
+    // githubUrl: "https://github.com/AmmarDalel/flivain-React-js",
+    // featured: false,
+  // },
+  // Hidden from the portfolio; uncomment to show "Product CRUD App" again.
+  // {
+    // id: 8,
+    // title: "Product CRUD App",
+    // category: "webDevelopment",
+    // technologies: ["HTML", "CSS", "JavaScript"],
+    // images: ["/cruds app.png?height=300&width=500&text=Product+List"],
+    // githubUrl: "https://github.com/AmmarDalel/CRUDS_JS",
+    // featured: false,
+  // },
   {
     id: 9,
     title: "Virtual Meetings App",
@@ -462,21 +465,22 @@ export const projects: Project[] = [
     featured: true,
   },
 
-  {
-    id: 10,
-    title: "AD Print App",
-    category: "webDesign",
-    technologies: ["React.js", "HTML", "CSS", "TypeScript"],
-    images: [
-      "/ADPrint1.png",
-      "/ADPrint2.png",
-      "/ADPrint3.png",
-      "/ADPrint4.png",
-      "/ADPrint5.png",
-    ],
-    githubUrl: "https://github.com/AmmarDalel/ADprint/",
-    featured: false,
-  },
+  // Hidden from the portfolio; uncomment to show "AD Print App" again.
+  // {
+    // id: 10,
+    // title: "AD Print App",
+    // category: "webDesign",
+    // technologies: ["React.js", "HTML", "CSS", "TypeScript"],
+    // images: [
+      // "/ADPrint1.png",
+      // "/ADPrint2.png",
+      // "/ADPrint3.png",
+      // "/ADPrint4.png",
+      // "/ADPrint5.png",
+    // ],
+    // githubUrl: "https://github.com/AmmarDalel/ADprint/",
+    // featured: false,
+  // },
 ];
 
 export const categories = [

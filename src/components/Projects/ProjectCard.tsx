@@ -32,7 +32,7 @@ export default function ProjectCard({ project }: { project: Project }) {
           <div className="flex items-center gap-2">
             <ProjectStatusBadge status={project.status} label={t("status.inProgress")} />
             {project.featured && (
-              <Badge className="bg-orange-500 hover:bg-orange-600 text-white">
+              <Badge className="bg-orange-500 hover:bg-orange-600 text-gray-950">
                 {t("featured")}
               </Badge>
             )}
